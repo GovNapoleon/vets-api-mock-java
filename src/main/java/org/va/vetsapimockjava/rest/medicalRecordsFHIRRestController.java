@@ -6,10 +6,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
-import java.io.FileReader;
-import java.io.IOException;
+import org.va.vetsapimockjava.response.JsonResponse;
+import org.va.vetsapimockjava.shared.Helper;
 
 @RestController
 @RequestMapping("/my_health")
@@ -26,18 +24,12 @@ public class medicalRecordsFHIRRestController {
     }
 
     @GetMapping("/v1/medical_records/labs_and_tests")
-    public JSONObject labsAndTests(){
-        try {
-            String fileName = "fhir/labs_and_tests.json";
-            String fileFullPath = fileAbsolutePath + "/" +fileName;
-            Object obj = new JSONParser().parse(new FileReader(fileFullPath));
-            return (JSONObject) obj;
-
-        } catch (IOException | ParseException e) {
-            JSONObject item = new JSONObject();
-            item.put("error",  e.getMessage());
-            return item;
+    public JSONObject labsAndTests() {
+        JsonResponse   jsonResponse = Helper.getJsonRelativePath("fhir/labs_and_tests.json");
+        if(jsonResponse.isSuccess()){
+            return jsonResponse.getObj();
         }
+        return Helper.getErrorObject(jsonResponse.getErrorMessage());
     }
 
 }
