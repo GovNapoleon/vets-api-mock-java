@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class Helper {
 
-    public static JsonResponse getJsonRelativePath(String pathRelativeToJson){
+    public static JsonResponse getJsonFromRelativePath(String pathRelativeToJson){
         JsonResponse jsonResponse = new JsonResponse();
         try {
             String fileAbsolutePath = System.getProperty("user.dir")+ "/" +"json";

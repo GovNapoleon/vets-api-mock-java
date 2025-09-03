@@ -25,7 +25,7 @@ public class medicalRecordsFHIRRestController {
 
     @GetMapping("/v1/medical_records/labs_and_tests")
     public JSONObject labsAndTests() {
-        JsonResponse   jsonResponse = Helper.getJsonRelativePath("fhir/labs_and_tests.json");
+        JsonResponse   jsonResponse = Helper.getJsonFromRelativePath("fhir/labs_and_tests.json");
         if(jsonResponse.isSuccess()){
             return jsonResponse.getObj();
         }
