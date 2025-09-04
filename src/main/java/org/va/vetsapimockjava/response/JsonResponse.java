@@ -1,8 +1,6 @@
 package org.va.vetsapimockjava.response;
-
 import org.json.simple.JSONObject;
 
-import java.util.Optional;
 
 public class JsonResponse {
     boolean success;
