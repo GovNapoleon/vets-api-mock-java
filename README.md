@@ -5,6 +5,9 @@ This repository contains scripts and documents related vets-api-mock-data. If a 
 - existing apis without the authentication constraints
 - change staging data in order to help identify and resolve production issues. This is the best tool for the job.
 
+## Getting started
+- if you need json endpoints copy json_sample and create a json folder
+- Create new rest controllers with any CRUD operations and the Swagger will update automatically.
 
 ## Swagger Doc
 
