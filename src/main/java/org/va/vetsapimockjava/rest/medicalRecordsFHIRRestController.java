@@ -10,11 +10,6 @@ import org.va.vetsapimockjava.shared.Helper;
 @RestController
 @RequestMapping("/my_health")
 public class medicalRecordsFHIRRestController {
-    String fileAbsolutePath = "";
-
-    public medicalRecordsFHIRRestController() {
-        this.fileAbsolutePath = System.getProperty("user.dir")+ "/" +"json";
-    }
 
     @GetMapping("/hello")
     public JSONObject hello(){
@@ -25,7 +20,7 @@ public class medicalRecordsFHIRRestController {
 
     @GetMapping("/v1/medical_records/labs_and_tests")
     public JSONObject labsAndTests() {
-        return  Helper.getJsonFromFile("fhir/labs_and_tests.json");
+        return  Helper.getJsonFromFile("/fhir/labs_and_tests.json");
     }
 
 }
