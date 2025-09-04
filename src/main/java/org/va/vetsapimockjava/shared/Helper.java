@@ -9,6 +9,14 @@ import java.io.IOException;
 
 public class Helper {
 
+    public static JSONObject  getJsonFromFile(String pathRelativeToJson) {
+        JsonResponse   jsonResponse = getJsonFromRelativePath(pathRelativeToJson);
+        if(jsonResponse.isSuccess()){
+            return jsonResponse.getObj();
+        }
+        return getErrorObject(jsonResponse.getErrorMessage());
+    }
+
     public static JsonResponse getJsonFromRelativePath(String pathRelativeToJson){
         JsonResponse jsonResponse = new JsonResponse();
         try {
@@ -27,8 +35,8 @@ public class Helper {
     }
 
     public static JSONObject getErrorObject(String errorMessage){
-        JSONObject item = new JSONObject();
-        item.put("error", errorMessage);
-        return item;
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("error", errorMessage);
+        return jsonObject;
     }
 }

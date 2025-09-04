@@ -19,17 +19,15 @@ public class medicalRecordsFHIRRestController {
     }
 
     @GetMapping("/hello")
-    public String hello(){
-        return "hello medical records:"+fileAbsolutePath;
+    public JSONObject hello(){
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("message", "hello medical records");
+        return jsonObject;
     }
 
     @GetMapping("/v1/medical_records/labs_and_tests")
     public JSONObject labsAndTests() {
-        JsonResponse   jsonResponse = Helper.getJsonFromRelativePath("fhir/labs_and_tests.json");
-        if(jsonResponse.isSuccess()){
-            return jsonResponse.getObj();
-        }
-        return Helper.getErrorObject(jsonResponse.getErrorMessage());
+        return  Helper.getJsonFromFile("fhir/labs_and_tests.json");
     }
 
 }
