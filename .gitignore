@@ -33,3 +33,5 @@ build/
 .vscode/
 
 json/
+
+.DS_Store
